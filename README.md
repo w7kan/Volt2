@@ -126,7 +126,7 @@ section:CreateButton({
 })
 ```
 ```lua
-button:Activate(ignoreCooldown) -- will simulate user's click. second argument (boolean) determines whether toggle's cooldown will be ignored or not
+button:Activate(ignoreCooldown) -- will simulate user's click. second argument (boolean) determines whether button's cooldown will be ignored or not
 ```
 
 Toggle:
