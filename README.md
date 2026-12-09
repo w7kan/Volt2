@@ -75,7 +75,7 @@ Section:
 ```lua
 local section = tab:CreateSection({
 	Title = "Section",
-	Row = "1" -- determines which row the section will be in
+	Row = "1" -- determines which row the section will be in (1 or 2)
 })
 ```
 
