@@ -40,12 +40,12 @@ Window:CreateStat({
 Notify:
 ```lua
 Window:Notify({
-  Title = "Notification",
-  Description = "A description for Notification",
-  Success = false, -- not necessary. makes the notification green
-  Warning = false, -- not necessary. makes the notification yellow
-  Error = false, -- not necessary. makes the notification red
-  Duration = 5 -- not necessary, 5 is default. determines a notification`s duration 3 is minimum and 10 is maximum
+	Title = "Notification",
+	Description = "A description for Notification",
+	Success = false, -- not necessary. makes the notification green
+	Warning = false, -- not necessary. makes the notification yellow
+	Error = false, -- not necessary. makes the notification red
+	Duration = 5 -- not necessary, 5 is default. determines a notification`s duration 3 is minimum and 10 is maximum
 })
 ```
 
