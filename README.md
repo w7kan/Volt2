@@ -29,7 +29,7 @@ local window = Volt2:CreateWindow(your_config) -- create a window for your confi
 
 Utilities ---------
 
-Top bar Stat (only one allowed):
+Top bar Stat (only one allowed, will be near the ping bar):
 ```lua
 Window:CreateStat({
 	Default = "Farming", -- default value for the stat
@@ -75,7 +75,7 @@ Section:
 ```lua
 local section = tab:CreateSection({
 	Title = "Section",
-	Row = "1" -- determines which row the section will be in (1 or 2)
+	Row = 1 -- determines which row the section will be in (1 or 2)
 })
 ```
 
@@ -176,7 +176,7 @@ section:CreateNumberInput({
 	Title = "Number Input",
 	Description = "A very useful description", -- not necessary
 	Min = 0, -- not necessary, 0 is default. determines a number input's minimum value
-	Max = 150, -- not necessary, 0 is default. determines a number input's maximum value
+	Max = 150, -- not necessary, 100 is default. determines a number input's maximum value
 	Default = 50, -- not necessary, Min is default. determines a number input's default value
 	DecimalsAllowed = true, -- not necessary, false is default. determines whether the user will be able to use decimal values
 	AdvancedSteps = { -- not necessary. add this block if you want user to set their own step
@@ -196,8 +196,9 @@ String input:
 section:CreateStringInput({
 	Title = "String Input",
 	Description = "A very useful description", -- not necessary
+	SpacesAllowed = false, -- not necessary, false is default. determines whether the user is allowed to use spaces and tabs
 	Callback = function(str)
-		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string (no spaces allowed)
+		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string
 	end
 })
 ```
@@ -219,7 +220,7 @@ section:CreateDropdown({
 })
 ```
 ```lua
-dropdown:Refresh(list) -- will refresh the dropdown to the new list (automatically selects item selected before)
+dropdown:Refresh(list) -- will refresh the dropdown to the new list (automatically selects item selected before, if selected item is not in the new list - it removes)
 ```
 
 MultiDrop:
@@ -236,7 +237,7 @@ section:CreateMultiDrop({
 })
 ```
 ```lua
-multiDrop:Refresh(list) -- will refresh the multidrop to the new list (automatically selects items selected before)
+multiDrop:Refresh(list) -- will refresh the multidrop to the new list (automatically selects items selected before, if selected item is not in the new list - it removes)
 ```
 
 Status:
