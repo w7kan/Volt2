@@ -95,7 +95,7 @@ section:CreateButton({
 	Title = "Button",
 	Description = "A very useful description", -- not necessary
 	ButtonText = "Click", -- not necessary, "Click" is default
-    Cooldown = 0.5, -- not necessary, 0 is default. determines a button`s cooldown
+	Cooldown = 0.5, -- not necessary, 0 is default. determines a button`s cooldown
 	Keybind = { -- not necessary, add this block if you need a keybind
 		Key = "Q", -- available keybinds are listed above
 		Bindable = true -- not necessary, false is default. determines whether the user will be able to set their own keybind
@@ -110,7 +110,7 @@ Toggle:
 ```lua
 section:CreateToggle({
 	Title = "Toggle",
-    Description = "A very useful description",
+	Description = "A very useful description",
 	Cooldown = 0.5, -- not necessary, 0 is default. determines a toggle`s cooldown
 	Enabled = false, -- not necessary, false is default. sets a default toggle`s state
 	Keybind = { -- not necessary, add this block if you need a keybind
