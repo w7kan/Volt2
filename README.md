@@ -75,19 +75,33 @@ local section = tab:CreateSection({
 
 Elements ---------
 
-Available keybinds for buttons and toggles (can be entered in both lowercase and uppercase):
+
+Available keybinds for buttons and toggles (can be entered in both lowercase and uppercase):}
+
 Keys 1-10 - "One-Zero"
+
 Keys A-Z - "A-Z"
+
 Tab - "Tab"
+
 CapsLock - "CapsLock"
+
 Enter - "Return"
+
 Space - "Space"
+
 Left Shift - "LeftShift"
+
 Right Shift - "RightShift"
+
 Left Control - "LeftControl"
+
 Right Control - "RightControl"
+
 Left Alt - "LeftAlt"
+
 Right Alt - "RightAlt"
+
 
 Button:
 ```lua
