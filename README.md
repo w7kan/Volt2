@@ -32,7 +32,7 @@ Utilities ---------
 Top bar Stat:
 ```lua
 Window:CreateStat({
-	Default = Farming, -- default value for the stat
+	Default = "Farming", -- default value for the stat
 	Suffix = "fps" -- not necessary. determines a stat label's suffix, for example - 240fps (recommended using only for numbers)
 })
 ```
