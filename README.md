@@ -76,7 +76,7 @@ local section = tab:CreateSection({
 Elements ---------
 
 
-Available keybinds for buttons and toggles (can be entered in both lowercase and uppercase):}
+Available keybinds for buttons and toggles (can be entered in both lowercase and uppercase):
 
 Keys 1-10 - "One-Zero"
 
