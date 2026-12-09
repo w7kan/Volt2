@@ -29,7 +29,7 @@ local window = Volt2:CreateWindow(your_config) -- create a window for your confi
 
 Utilities ---------
 
-Top bar Stat (only one allowed, will be near the ping bar):
+Top bar Stat (only one allowed, will be near the ping stat):
 ```lua
 Window:CreateStat({
 	Default = "Farming", -- default value for the stat
