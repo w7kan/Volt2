@@ -29,12 +29,15 @@ local window = Volt2:CreateWindow(your_config) -- create a window for your confi
 
 Utilities ---------
 
-Top bar Stat:
+Top bar Stat (only one allowed):
 ```lua
 Window:CreateStat({
 	Default = "Farming", -- default value for the stat
 	Suffix = "fps" -- not necessary. determines a stat label's suffix, for example - 240fps (recommended using only for numbers)
 })
+```
+```lua
+stat:Set(value) - will set stat to the value (any value that can be converted to string), will be converted to string
 ```
 
 Notify:
@@ -63,6 +66,9 @@ Tab:
 local tab = category:CreateTab({
   Title = "Tab"
 })
+```
+```lua
+tab:Select() -- will select the tab
 ```
 
 Section:
@@ -138,6 +144,9 @@ section:CreateToggle({
 	end
 })
 ```
+```lua
+toggle:Set(value, ignoreCooldown) -- will set the toggle to the new value (boolean). second argument(boolean) determines whether toggle's cooldown will be ignored or not
+```
 
 Slider:
 ```lua
@@ -153,6 +162,9 @@ section:CreateSlider({
 		-- your function(will be called with the slider's value change). value returns a new slider's value. Example - your_value = value -- will change your value to new slider's one
 	end
 })
+```
+```lua
+slider:Set(value) -- will set the slider to the new value (int) and automatically clamp it to the nearest step
 ```
 
 Number Input:
@@ -172,6 +184,9 @@ section:CreateNumberInput({
 	end
 })
 ```
+```lua
+numberInput:Set(value) -- will set the number input to new value (int)
+```
 
 String input:
 ```lua
@@ -179,9 +194,12 @@ section:CreateStringInput({
 	Title = "String Input",
 	Description = "A very useful description", -- not necessary
 	Callback = function(str)
-		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string
+		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string (no spaces allowed)
 	end
 })
+```
+```lua
+stringInput:Set(value) -- will set the string input to the new value (string)
 ```
 
 Dropdown:
@@ -197,6 +215,9 @@ section:CreateDropdown({
 	end
 })
 ```
+```lua
+dropdown:Refresh(list) -- will refresh the dropdown to the new list (automatically selects item selected before)
+```
 
 MultiDrop:
 ```lua
@@ -211,6 +232,9 @@ section:CreateMultiDrop({
 	end
 })
 ```
+```lua
+multiDrop:Refresh(list) -- will refresh the multidrop to the new list (automatically selects items selected before)
+```
 
 Status:
 ```lua
@@ -221,6 +245,9 @@ section:CreateStatus({
 	Default = 100, -- not necessary. determines a default status
 	Suffix = "ms" -- not necessary. determines a status label's suffix, for example - 100ms (only for "int" mode)
 })
+```
+```lua
+status:Set(value) -- will set status to the new value (int or string)
 ```
 
 Divider:
