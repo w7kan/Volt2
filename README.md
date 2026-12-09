@@ -48,7 +48,7 @@ Window:Notify({
 	Success = false, -- not necessary. makes the notification green
 	Warning = false, -- not necessary. makes the notification yellow
 	Error = false, -- not necessary. makes the notification red
-	Duration = 5 -- not necessary, 5 is default. determines a notification`s duration 3 is minimum and 10 is maximum
+	Duration = 5 -- not necessary, 5 is default. determines a notification`s duration, 3 is minimum and 10 is maximum
 })
 ```
 
