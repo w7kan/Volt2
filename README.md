@@ -20,7 +20,7 @@ local your_config = {
 		Gradient = false -- enables a gradient menu stroke
 	},
 	CloseCallback = function()
-  	 -- runs when user destroys the window
+		-- runs when user destroys the window
 	end
 }
 
@@ -134,7 +134,7 @@ section:CreateToggle({
     	HideStatus = false -- not necessary, false is default. determines whether the overlay with the current state will be displayed (hold mode too)
 	},
 	Callback = function(state)
-    -- your function(will be called with the toggle`s trigger). state returns a new toggle`s state(boolean). Example - print(state) -- will show true or false
+		-- your function(will be called with the toggle`s trigger). state returns a new toggle`s state(boolean). Example - print(state) -- will show true or false
 	end
 })
 ```
@@ -150,7 +150,7 @@ section:CreateSlider({
 	Default = 50, -- not necessary, Min is default. determines a slider's default value (will clamp to the nearest step)
 	Suffix = "pcs", -- not necessary. determines a value label's suffix, for example - 100pcs
 	Callback = function(value)
-    -- your function(will be called with the slider's value change). value returns a new slider's value. Example - your_value = value -- will change your value to new slider's one
+		-- your function(will be called with the slider's value change). value returns a new slider's value. Example - your_value = value -- will change your value to new slider's one
 	end
 })
 ```
@@ -168,7 +168,7 @@ section:CreateNumberInput({
 		Step = 5 -- not necessary, 1 is default. determines a number input's value increasing/decreasing step
 	},
 	Callback = function(value)
-    -- your function(will be called with the number input's value change). value returns a new number input's value. Example - your_value = value -- will change your value to new number input's one
+		-- your function(will be called with the number input's value change). value returns a new number input's value. Example - your_value = value -- will change your value to new number input's one
 	end
 })
 ```
@@ -179,7 +179,7 @@ section:CreateStringInput({
 	Title = "String Input",
 	Description = "A very useful description", -- not necessary
 	Callback = function(str)
-    -- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string
+		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string
 	end
 })
 ```
@@ -190,10 +190,10 @@ section:CreateDropdown({
 	Title = "Dropdown",
 	Description = "A very useful description", -- not necessary
 	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Item 5"}, -- dropdown`s items (only string allowed)
-    Default = "Item 1", -- not necessary. determines a default selected item
+	Default = "Item 1", -- not necessary. determines a default selected item
 	AllowNone = true, -- not necessary, false is default. determines whether it will be possible to choose nothing (if not default, first value will be chosen)
 	Callback = function(selected)
-    -- your function(will be called with the dropdown's selected item change). selected returns a new selected string. Example - your_value = selected -- will change your value to new dropdown`s selected string(item)
+		-- your function(will be called with the dropdown's selected item change). selected returns a new selected string. Example - your_value = selected -- will change your value to new dropdown`s selected string(item)
 	end
 })
 ```
@@ -204,10 +204,10 @@ section:CreateMultiDrop({
 	Title = "MultiDrop",
 	Description = "A very useful description", -- not necessary
 	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Item 5"}, -- multidrop`s items (only string allowed)
-    Default = {"Item 1", "Item 2"}, -- not necessary. determines a default selected item`s
+	Default = {"Item 1", "Item 2"}, -- not necessary. determines a default selected item`s
 	AllowNone = true, -- not necessary, false is default. determines whether it will be possible to choose nothing (if not default, first value will be chosen)
 	Callback = function(selected)
-    -- your function(will be called with the multidrop's selected table change). selected returns a new table with selected item`s strings. Example - your_table = selected -- will change your table to new multidrop`s table with selected item`s strings
+		-- your function(will be called with the multidrop's selected table change). selected returns a new table with selected item`s strings. Example - your_table = selected -- will change your table to new multidrop`s table with selected item`s strings
 	end
 })
 ```
