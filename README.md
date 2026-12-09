@@ -125,6 +125,9 @@ section:CreateButton({
 	end
 })
 ```
+```lua
+button:Activate(ignoreCooldown) -- will simulate user's click. second argument (boolean) determines whether toggle's cooldown will be ignored or not
+```
 
 Toggle:
 ```lua
@@ -145,7 +148,7 @@ section:CreateToggle({
 })
 ```
 ```lua
-toggle:Set(value, ignoreCooldown) -- will set the toggle to the new value (boolean). second argument(boolean) determines whether toggle's cooldown will be ignored or not
+toggle:Set(value, ignoreCooldown) -- will set the toggle to the new value (boolean). second argument (boolean) determines whether toggle's cooldown will be ignored or not
 ```
 
 Slider:
