@@ -1,6 +1,6 @@
 Loading:
 ```lua
-local Volt2 = loadstring(game:HttpGet("https://raw.githubusercontent.com/w7kan/xsdxd/refs/heads/main/Volt2.lua"))()
+local Volt2 = loadstring(game:HttpGet("https://raw.githubusercontent.com/w7kan/Volt2/refs/heads/main/Versions/Latest.lua"))()
 ```
 
 Init (has to be the last called Volt2 function/in the end of the script), required:
