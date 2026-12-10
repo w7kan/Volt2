@@ -166,7 +166,7 @@ function Volt2:CreateWindow(config)
 	local menu = Instance.new("Frame")
 	menu.AnchorPoint = Vector2.new(0.5, 0.5)
 	menu.BackgroundColor3 = Color3.fromRGB(6, 6, 6)
-	menu.BackgroundTransparency = 0.25
+	menu.BackgroundTransparency = 0.3
 	menu.Position = UDim2.new(0.5, 0, 0.5, 0)
 	menu.Size = UDim2.new(0, xsize, 0, 0)
 	menu.ClipsDescendants = true
