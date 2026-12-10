@@ -889,7 +889,7 @@ function Volt2:CreateWindow(config)
 				sf.BackgroundTransparency = 0.45
 				sf.Size = UDim2.new(0.5, -22, 0, 90)			
 				if settings.Row == 1 then
-					sf.Position = UDim2.new(0, 15, 0, 15)				
+					sf.Position = UDim2.new(0, 15, 0, 15)
 				elseif settings.Row == 2 then
 					sf.Position = UDim2.new(1, -15, 0, 15)
 					sf.AnchorPoint = Vector2.new(1, 0)
@@ -2371,7 +2371,7 @@ function Volt2:CreateWindow(config)
 					table.insert(self.elements, dividerObj)
 					return dividerObj
 				end
-				if settings.Row == "1" then
+				if settings.Row == 1 then
 					table.insert(self.sections1, sectionObj)
 				else
 					table.insert(self.sections2, sectionObj)
