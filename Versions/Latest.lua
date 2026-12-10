@@ -864,7 +864,7 @@ function Volt2:CreateWindow(config)
 				sections1 = {},
 				sections2 = {}
 			}
-			function tabObj:select()
+			function tabObj:Select()
 				if selectedTab and selectedTab == self then return end
 				self.tabframe.Visible = true
 				tween(self.af, "size", UDim2.new(0, 5, 0.92, 0), 0.3)
@@ -882,7 +882,7 @@ function Volt2:CreateWindow(config)
 				tween(self.nl, "tcol", colors.unselected, 0.1)					
 				selectedTab = nil
 			end
-			tb.MouseButton1Click:Connect(function() tabObj:select() end)
+			tb.MouseButton1Click:Connect(function() tabObj:Select() end)
 			function tabObj:CreateSection(settings)
 				local sf = Instance.new("Frame")
 				sf.BackgroundColor3 = colors.black
@@ -995,8 +995,8 @@ function Volt2:CreateWindow(config)
 						elementtype = "button"
 					}
 					local r = false
-					function buttonObj:Activate()
-						if r then return end
+					function buttonObj:Activate(ignorecd)
+						if r and not ignorecd then return end
 						r = true; task.delay(cd, function() r = false end)
 						tween(s1, "scol", Color3.fromRGB(180, 180, 180), 0.25)
 						task.delay(0.25, function() tween(s1, "scol", Color3.fromRGB(100, 100, 100), 0.15) end)
