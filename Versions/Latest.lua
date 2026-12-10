@@ -376,7 +376,7 @@ function Volt2:CreateWindow(config)
 	mbnl.Size = UDim2.new(0.5, 0, 1, 0)
 	mbnl.FontFace = fonts.sarpanchbold
 	mbnl.TextColor3 = colors.white
-	mbnl.TextSize = 16
+	mbnl.TextSize = 17
 	mbnl.Text = config.Name
 	mbnl.TextXAlignment = Enum.TextXAlignment.Left
 	mbnl.Parent = mb
