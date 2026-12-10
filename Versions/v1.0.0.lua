@@ -2427,7 +2427,7 @@ function Volt2:init()
 		category.frame.Position = UDim2.new(0, 0, 0, categoriesLength)
 		categoriesLength = categoriesLength + category.frame.Size.Y.Offset
 	end
-	self[1]["categories"][1]["tabs"][1]:select()
+	self[1]["categories"][1]["tabs"][1]:Select()
 	Volt2[1].categoriesFrame.CanvasSize = UDim2.new(0, 0, 0, categoriesLength + 15)
 end
 
