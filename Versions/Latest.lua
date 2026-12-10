@@ -229,7 +229,7 @@ function Volt2:CreateWindow(config)
 	nfd.Parent = nf
 	local nfnl = Instance.new("TextLabel")
 	nfnl.BackgroundTransparency = 1
-	nfnl.Size = UDim2.new(1, 0, 0.9, 0)
+	nfnl.Size = UDim2.new(1, 0, 0.85, 0)
 	nfnl.FontFace = fonts.sarpanchbold
 	nfnl.TextColor3 = colors.white
 	nfnl.TextSize = 40
