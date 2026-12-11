@@ -2040,7 +2040,7 @@ function Volt2:CreateWindow(config)
 				end
 				function sectionObj:CreateMultiDrop(settings)
 					local desc = settings.Description
-					local na = settings.NoneAllowed
+					local na = settings.AllowNone
 					local default = settings.Default or {}
 					local dfs = nil
 					local sel = {}
@@ -2265,7 +2265,7 @@ function Volt2:CreateWindow(config)
 							end
 							if ft then if table.find(default, item) then itemObj:selectItem() end end
 							if table.find(oldSel, item) then itemObj:selectItem(true) end
-							if not na and not default[1] and i == 1 then itemObj:selectItem() end
+							if not na and not default[1] and i == 1 and not sel[1] then itemObj:selectItem() end
 							ib.MouseButton1Click:Connect(toggle)
 							updatestring()
 						end
