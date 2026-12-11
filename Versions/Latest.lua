@@ -179,10 +179,9 @@ function Volt2:CreateWindow(config)
 	menuf.BackgroundTransparency = 1
 	menuf.Size = UDim2.new(0, xsize, 0, ysize)
 	menuf.Parent = menu
-	local ms
 	local s11
 	if config.Effects.Gradient then
-		ms = stroke(menu, 3, colors.white, 0.1)
+		s11 = stroke(menu, 3, colors.white, 0.1)
 		local msg = Instance.new("UIGradient")
 		msg.Color = ColorSequence.new({
 			ColorSequenceKeypoint.new(0, colors.white),
@@ -193,7 +192,7 @@ function Volt2:CreateWindow(config)
 			ColorSequenceKeypoint.new(0.908, Color3.fromRGB(42, 42, 42)),
 			ColorSequenceKeypoint.new(1, colors.black)
 		})
-		msg.Parent = ms
+		msg.Parent = s11
 		task.spawn(function()
 			while enabled do
 				msg.Rotation = -180
@@ -2367,7 +2366,7 @@ function Volt2:CreateWindow(config)
 							if sl.Text ~= input then sl.Text = input end
 						end
 					end
-					if type(default) == "string" or type(default) == "int" then statusObj:Set(default) end
+					if type(default) == "string" or type(default) == "number" then statusObj:Set(default) end
 					table.insert(self.elements, statusObj)
 					return statusObj
 				end
