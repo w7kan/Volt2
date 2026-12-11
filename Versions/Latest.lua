@@ -1394,8 +1394,9 @@ function Volt2:CreateWindow(config)
 										keybindObj:Activate()
 									end
 								else
+									local r1 = r
 									toggle()
-									if not r then
+									if not r1 then
 										keybindObj:Activate()
 									end
 								end
