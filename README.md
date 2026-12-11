@@ -196,6 +196,7 @@ String input:
 section:CreateStringInput({
 	Title = "String Input",
 	Description = "A very useful description", -- not necessary
+	Default = "MyString", -- not necessary. determines a default string
 	SpacesAllowed = false, -- not necessary, false is default. determines whether the user is allowed to use spaces and tabs
 	Callback = function(str)
 		-- your function(will be called with the string input's value change). str returns a new number input's string. Example - your_value = str -- will change your value to new string input's string
