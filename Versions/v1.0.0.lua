@@ -2242,16 +2242,15 @@ function Volt2:CreateWindow(config)
 								end
 							end
 							local selected = false
-							local str = nil
 							local function updatestring()
+								local str = nil
 								local sv = math.huge
-								local bv = nil	
+								local bv = ""
 								for _, v in selItems do
-									if v.strIndex < sv then sv = v.strIndex; bv = v.name end
+									if v.strIndex < sv then sv = v.strIndex; if bv ~= "" then bv = v.name .. ", " .. bv else bv = v.name .. bv end elseif bv ~= "" then bv = bv .. ", " .. v.name end
 								end
 								if sv ~= math.huge then str = bv else str = "None" end
-								if string.len(str) >= 10 then str = string.sub(str, 0, 8) .. ".." end
-								if #sel >= 2 then str = str .. ", .." end
+								if string.len(str) >= 12 then str = string.sub(str, 0, 11) .. ".." end
 								sl.Text = str
 							end
 							function itemObj:selectItem(ref)
