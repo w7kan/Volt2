@@ -166,7 +166,7 @@ function Volt2:CreateWindow(config)
 	local menu = Instance.new("Frame")
 	menu.AnchorPoint = Vector2.new(0.5, 0.5)
 	menu.BackgroundColor3 = Color3.fromRGB(6, 6, 6)
-	menu.BackgroundTransparency = 0.25
+	menu.BackgroundTransparency = 0.3
 	menu.Position = UDim2.new(0.5, 0, 0.5, 0)
 	menu.Size = UDim2.new(0, xsize, 0, 0)
 	menu.ClipsDescendants = true
@@ -229,7 +229,7 @@ function Volt2:CreateWindow(config)
 	nfd.Parent = nf
 	local nfnl = Instance.new("TextLabel")
 	nfnl.BackgroundTransparency = 1
-	nfnl.Size = UDim2.new(1, 0, 0.9, 0)
+	nfnl.Size = UDim2.new(1, 0, 0.85, 0)
 	nfnl.FontFace = fonts.sarpanchbold
 	nfnl.TextColor3 = colors.white
 	nfnl.TextSize = 40
@@ -376,7 +376,7 @@ function Volt2:CreateWindow(config)
 	mbnl.Size = UDim2.new(0.5, 0, 1, 0)
 	mbnl.FontFace = fonts.sarpanchbold
 	mbnl.TextColor3 = colors.white
-	mbnl.TextSize = 16
+	mbnl.TextSize = 17
 	mbnl.Text = config.Name
 	mbnl.TextXAlignment = Enum.TextXAlignment.Left
 	mbnl.Parent = mb
@@ -924,6 +924,7 @@ function Volt2:CreateWindow(config)
 					elements = {}
 				}
 				local openedDropdown = nil
+				local dropdownButtons = {}
 				function sectionObj:CreateButton(settings)
 					local k = settings.Keybind
 					local keybind = nil
@@ -1878,6 +1879,7 @@ function Volt2:CreateWindow(config)
 					db.Text = ""
 					db.Parent = f
 					corner(db, 8)
+					table.insert(dropdownButtons, db)
 					local s = stroke(db, 0.8, colors.gray, 0.5)
 					s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 					local sl = Instance.new("TextLabel")
@@ -1929,6 +1931,10 @@ function Volt2:CreateWindow(config)
 						local t = tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.3)
 						task.spawn(function() t.Completed:Wait(); df.Visible = true; r = false end)										
 						df.Parent.Parent.Parent.ScrollingEnabled = false
+						for _, v in dropdownButtons do
+							v.Interactable = false
+						end
+						db.Interactable = true
 					end
 					local function close(st)
 						if r and not st then return end
@@ -1940,6 +1946,9 @@ function Volt2:CreateWindow(config)
 						tween(s, "scol", colors.gray, 0.3)
 						tween(df, "size", UDim2.new(0, 130, 0, 0), 0.3)
 						df.Parent.Parent.Parent.ScrollingEnabled = true
+						for _, v in dropdownButtons do
+							v.Interactable = true
+						end
 						task.delay(0.19, function() df.Visible = false; r = false; if st then df.ZIndex = 3; for _, v in pairs(df:GetDescendants()) do if v.ClassName == "UICorner" then continue end; v.ZIndex = 3 end end end)
 					end
 					function dropdownObj:_toggle(st)
@@ -2040,7 +2049,7 @@ function Volt2:CreateWindow(config)
 				end
 				function sectionObj:CreateMultiDrop(settings)
 					local desc = settings.Description
-					local na = settings.NoneAllowed
+					local na = settings.AllowNone
 					local default = settings.Default or {}
 					local dfs = nil
 					local sel = {}
@@ -2094,6 +2103,7 @@ function Volt2:CreateWindow(config)
 					db.Text = ""
 					db.Parent = f
 					corner(db, 8)
+					table.insert(dropdownButtons, db)
 					local s = stroke(db, 0.8, colors.gray, 0.5)
 					s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 					local sl = Instance.new("TextLabel")
@@ -2143,6 +2153,10 @@ function Volt2:CreateWindow(config)
 						local t = tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.3)
 						task.spawn(function() t.Completed:Wait(); df.Visible = true; r = false end)										
 						df.Parent.Parent.Parent.ScrollingEnabled = false
+						for _, v in dropdownButtons do
+							v.Interactable = false
+						end
+						db.Interactable = true
 						if openedDropdown then openedDropdown:_toggle(true) end
 						openedDropdown = multidropObj						
 					end
@@ -2155,6 +2169,9 @@ function Volt2:CreateWindow(config)
 						tween(s, "scol", colors.gray, 0.3)
 						tween(df, "size", UDim2.new(0, 130, 0, 0), 0.3)
 						df.Parent.Parent.Parent.ScrollingEnabled = true
+						for _, v in dropdownButtons do
+							v.Interactable = true
+						end
 						task.delay(0.19, function() df.Visible = false; r = false; if st then df.ZIndex = 3; for _, v in pairs(df:GetDescendants()) do if v.ClassName == "UICorner" then continue end; v.ZIndex = 3 end end end)
 						openedDropdown = nil
 					end
@@ -2183,6 +2200,7 @@ function Volt2:CreateWindow(config)
 						selItems = {}
 						local oldSel = sel
 						sel = {}
+						local items = {}
 						for i, item in list do
 							local itemObj = {
 								name = item,					
@@ -2265,10 +2283,11 @@ function Volt2:CreateWindow(config)
 							end
 							if ft then if table.find(default, item) then itemObj:selectItem() end end
 							if table.find(oldSel, item) then itemObj:selectItem(true) end
-							if not na and not default[1] and i == 1 then itemObj:selectItem() end
+							table.insert(itemObj, items)
 							ib.MouseButton1Click:Connect(toggle)
 							updatestring()
 						end
+						if not na and not default[1] and not sel[1] then if items[1] then items[1]:selectItem() end end
 						if not isEqual(sel, oldSel) then task.spawn(function() settings.Callback(sel) end) end
 						local l = 117; if #list >= 6 then l = 154 end
 						dfs = math.clamp(itemsLength + 2, 0, l)
