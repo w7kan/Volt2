@@ -2366,7 +2366,7 @@ function Volt2:CreateWindow(config)
 							if sl.Text ~= input then sl.Text = input end
 						end
 					end
-					if default then statusObj:Set(default) end
+					if type(default) == "string" or type(default) == "int" then statusObj:Set(default) end
 					table.insert(self.elements, statusObj)
 					return statusObj
 				end
