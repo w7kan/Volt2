@@ -2156,6 +2156,7 @@ function Volt2:CreateWindow(config)
 						for _, v in dropdownButtons do
 							v.Interactable = false
 						end
+						db.Interactable = true
 						if openedDropdown then openedDropdown:_toggle(true) end
 						openedDropdown = multidropObj						
 					end
@@ -2171,7 +2172,6 @@ function Volt2:CreateWindow(config)
 						for _, v in dropdownButtons do
 							v.Interactable = true
 						end
-						db.Interactable = true
 						task.delay(0.19, function() df.Visible = false; r = false; if st then df.ZIndex = 3; for _, v in pairs(df:GetDescendants()) do if v.ClassName == "UICorner" then continue end; v.ZIndex = 3 end end end)
 						openedDropdown = nil
 					end
