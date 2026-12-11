@@ -2039,7 +2039,7 @@ function Volt2:CreateWindow(config)
 						if sel ~= oldSel then task.spawn(function() settings.Callback(sel) end) end
 						local l = 117; if #list >= 6 then l = 154 end
 						dfs = math.clamp(itemsLength + 2, 0, l)
-						if not ft then tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.5) end
+						if not ft and opened then tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.5) elseif not ft and not opened then df.Size = UDim2.new(0, 130, 0, dfs) end
 						tween(df, "csize", UDim2.new(0, 130, 0, itemsLength + 2), 0.5)
 					end
 					dropdownObj:Refresh(settings.Items)
@@ -2291,7 +2291,7 @@ function Volt2:CreateWindow(config)
 						if not isEqual(sel, oldSel) then task.spawn(function() settings.Callback(sel) end) end
 						local l = 117; if #list >= 6 then l = 154 end
 						dfs = math.clamp(itemsLength + 2, 0, l)
-						if not ft then tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.5) end
+						if not ft and opened then tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.5) elseif not ft and not opened then df.Size = UDim2.new(0, 130, 0, dfs) end
 						tween(df, "csize", UDim2.new(0, 130, 0, itemsLength + 2), 0.5)
 					end
 					multidropObj:Refresh(settings.Items)
