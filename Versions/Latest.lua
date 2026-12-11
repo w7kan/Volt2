@@ -924,6 +924,7 @@ function Volt2:CreateWindow(config)
 					elements = {}
 				}
 				local openedDropdown = nil
+				local dropdownButtons = {}
 				function sectionObj:CreateButton(settings)
 					local k = settings.Keybind
 					local keybind = nil
@@ -1878,6 +1879,7 @@ function Volt2:CreateWindow(config)
 					db.Text = ""
 					db.Parent = f
 					corner(db, 8)
+					table.insert(dropdownButtons, db)
 					local s = stroke(db, 0.8, colors.gray, 0.5)
 					s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 					local sl = Instance.new("TextLabel")
@@ -1929,6 +1931,9 @@ function Volt2:CreateWindow(config)
 						local t = tween(df, "size", UDim2.new(0, 130, 0, dfs), 0.3)
 						task.spawn(function() t.Completed:Wait(); df.Visible = true; r = false end)										
 						df.Parent.Parent.Parent.ScrollingEnabled = false
+						for _, v in dropdownButtons do
+							v.Interactable = false
+						end
 					end
 					local function close(st)
 						if r and not st then return end
@@ -1940,6 +1945,9 @@ function Volt2:CreateWindow(config)
 						tween(s, "scol", colors.gray, 0.3)
 						tween(df, "size", UDim2.new(0, 130, 0, 0), 0.3)
 						df.Parent.Parent.Parent.ScrollingEnabled = true
+						for _, v in dropdownButtons do
+							v.Interactable = true
+						end
 						task.delay(0.19, function() df.Visible = false; r = false; if st then df.ZIndex = 3; for _, v in pairs(df:GetDescendants()) do if v.ClassName == "UICorner" then continue end; v.ZIndex = 3 end end end)
 					end
 					function dropdownObj:_toggle(st)
