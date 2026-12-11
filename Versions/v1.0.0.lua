@@ -1394,10 +1394,10 @@ function Volt2:CreateWindow(config)
 										keybindObj:Activate()
 									end
 								else
+									toggle()
 									if not r then
 										keybindObj:Activate()
 									end
-									toggle()						
 								end
 							end
 						end)
@@ -2302,7 +2302,7 @@ function Volt2:CreateWindow(config)
 				function sectionObj:CreateStatus(settings)
 					local mode = string.lower(settings.Type)
 					local suffix = settings.Suffix or ""
-					local default = settings.Default or 0
+					local default = settings.Default
 					local desc = settings.Description
 					local f = Instance.new("Frame")
 					f.AnchorPoint = Vector2.new(0.5, 0)
@@ -2366,7 +2366,7 @@ function Volt2:CreateWindow(config)
 							if sl.Text ~= input then sl.Text = input end
 						end
 					end
-					statusObj:Set(default)
+					if type(default) == "string" or type(default) == "int" then statusObj:Set(default) end
 					table.insert(self.elements, statusObj)
 					return statusObj
 				end
