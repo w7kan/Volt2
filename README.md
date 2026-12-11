@@ -259,3 +259,423 @@ Divider:
 ```lua
 section:CreateDivider()
 ```
+
+Example (with almost all elements):
+```lua
+local Volt2 = loadstring(game:HttpGet("https://raw.githubusercontent.com/w7kan/Volt2/refs/heads/main/Versions/Latest.lua"))()
+
+local enabled = true
+local config = {
+	Name = "Volt II",
+	Author = "redikXrbs",
+	Draggable = false,
+	Keybind = Enum.KeyCode.RightControl,
+	Effects = {
+		TopBarClick = false,
+		Gradient = false
+	},
+	CloseCallback = function()
+		print("Closed the menu.")
+		enabled = false
+	end
+}
+
+local window = Volt2:CreateWindow(config)
+
+local category = window:CreateCategory({
+	Title = "Category"
+})
+
+local tab = category:CreateTab({
+  Title = "Tab"
+})
+
+-- Buttons
+local buttonsSection = tab:CreateSection({
+	Title = "Buttons",
+	Row = 1
+})
+
+buttonsSection:CreateButton({
+	Title = "Button",
+	Callback = function()
+	end
+})
+
+buttonsSection:CreateButton({
+	Title = "Button",
+	Description = "With a cooldown of 1 sec",
+	Cooldown = 1,
+	Callback = function()
+	end
+})
+
+buttonsSection:CreateButton({
+	Title = "Button",
+	Description = "With a keybind",
+	ButtonText = "Click",
+	Cooldown = 0,
+	Keybind = {
+		Key = "Q"
+	},
+	Callback = function()
+	end
+})
+
+buttonsSection:CreateButton({
+	Title = "Button",
+	Description = "Bindable button",
+	ButtonText = "Click",
+	Cooldown = 0,
+	Keybind = {
+		Key = "E",
+		Bindable = true
+	},
+	Callback = function()
+	end
+})
+
+-- Toggles
+
+local togglesSection = tab:CreateSection({
+	Title = "Toggles",
+	Row = 2
+})
+
+togglesSection:CreateToggle({
+	Title = "Toggle",
+	Callback = function(state)
+	end
+})
+
+togglesSection:CreateToggle({
+	Title = "Toggle",
+	Description = "With a cooldown of 1 sec",
+	Cooldown = 1,
+	Callback = function(state)
+	end
+})
+
+togglesSection:CreateToggle({
+	Title = "Toggle",
+	Description = "With a keybind",
+	Keybind = {
+		Key = "R" 	
+	},
+	Callback = function(state)
+	end
+})
+
+togglesSection:CreateToggle({
+	Title = "Toggle",
+	Description = "Bindable toggle",
+	Keybind = {
+		Key = "T",
+		Bindable = true
+	},
+	Callback = function(state)
+	end
+})
+
+togglesSection:CreateToggle({
+	Title = "Toggle",
+	Description = "Bindable with holding mode",
+	Keybind = {
+		Key = "Y",
+		Bindable = true,
+		Hold = true
+	},
+	Callback = function(state)
+	end
+})
+
+-- Sliders
+
+local slidersSection = tab:CreateSection({
+	Title = "Sliders",
+	Row = 1
+})
+
+slidersSection:CreateSlider({
+	Title = "Slider",
+	Min = 0,
+	Max = 100,
+	Step = 1,
+	Default = 50,
+	Callback = function(value)
+	end
+})
+
+slidersSection:CreateSlider({
+	Title = "Slider",
+	Description = "With a step of 10",
+	Min = 0,
+	Max = 100,
+	Step = 10,
+	Default = 50,
+	Callback = function(value)
+	end
+})
+
+slidersSection:CreateSlider({
+	Title = "Slider",
+	Description = "With a suffix",
+	Min = 0,
+	Max = 100,
+	Step = 5,
+	Default = 50,
+	Suffix = " ms",
+	Callback = function(value)
+	end
+})
+
+-- Dropdowns
+
+local dropdownsSection = tab:CreateSection({
+	Title = "Dropdowns",
+	Row = 2
+})
+
+dropdownsSection:CreateDropdown({
+	Title = "Dropdown",
+	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Long Name Item 5555555"},
+	Callback = function(selected)
+	end
+})
+
+dropdownsSection:CreateDropdown({
+	Title = "Dropdown",
+	Description = "With none allowed",
+	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Long Name Item 5555555"},
+	AllowNone = true,
+	Callback = function(selected)
+	end
+})
+
+local players = game:GetService("Players")
+local function getPlayersList()
+	local list = {}
+	for _, player in players:GetPlayers() do
+		table.insert(list, player.Name)
+	end
+	return list
+end
+
+local pd = dropdownsSection:CreateDropdown({
+	Title = "Dropdown",
+	Description = "Players list refreshing every sec",
+	Items = getPlayersList(),
+	AllowNone = true,
+	Callback = function(selected)
+	end
+})
+
+dropdownsSection:CreateDivider()
+
+dropdownsSection:CreateMultiDrop({
+	Title = "MultiDrop",
+	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Long Name Item 5555555"},
+	Callback = function(selected)
+	end
+})
+
+dropdownsSection:CreateMultiDrop({
+	Title = "MultiDrop",
+	Description = "With none allowed",
+	AllowNone = true,
+	Items = {"Item 1", "Item 2", "Item 3", "Item 4", "Long Name Item 5555555"},
+	Callback = function(selected)
+	end
+})
+
+local pmd = dropdownsSection:CreateMultiDrop({
+	Title = "MultiDrop",
+	Description = "Players list refreshing every sec",
+	Items = getPlayersList(),
+	AllowNone = false,
+	Callback = function(selected)
+	end
+})
+
+task.spawn(function()
+	while enabled and task.wait(1) do
+		pd:Refresh(getPlayersList())
+		pmd:Refresh(getPlayersList())
+	end
+end)
+
+-- Inputs
+
+local inputsSection = tab:CreateSection({
+	Title = "Inputs",
+	Row = 1
+})
+
+inputsSection:CreateNumberInput({
+	Title = "Number Input",
+	Min = 0,
+	Max = 100,
+	Default = 50,
+	Callback = function(value)
+	end
+})
+
+inputsSection:CreateNumberInput({
+	Title = "Number Input",
+	Description = "With decimals allowed",
+	Min = 0,
+	Max = 100,
+	Default = 50,
+	DecimalsAllowed = true,
+	Callback = function(value)
+	end
+})
+
+inputsSection:CreateNumberInput({
+	Title = "Number Input",
+	Description = "With AdvancedSteps",
+	Min = 0,
+	Max = 100,
+	Default = 50,
+	DecimalsAllowed = true,
+	AdvancedSteps = {
+		Step = 5
+	},
+	Callback = function(value)
+	end
+})
+
+inputsSection:CreateDivider()
+
+inputsSection:CreateStringInput({
+	Title = "String Input",
+	Callback = function(str)
+	end
+})
+
+inputsSection:CreateStringInput({
+	Title = "String Input",
+	Description = "With spaces allowed",
+	SpacesAllowed = true,
+	Callback = function(str)
+	end
+})
+
+-- Statuses
+
+local statusSection = tab:CreateSection({
+	Title = "Statuses",
+	Row = 2
+})
+
+local is1 = statusSection:CreateStatus({
+	Title = "Status",
+	Description = "with int mode",
+	Type = "int",
+	Default = 50
+})
+
+local is2 = statusSection:CreateStatus({
+	Title = "Status",
+	Description = "int mode with suffix",
+	Type = "int",
+	Default = 50,
+	Suffix = "ms"
+})
+
+statusSection:CreateSlider({
+	Title = "Set int statuses",
+	Description = "uses :Set( )",
+	Min = 0,
+	Max = 100,
+	Default = 50,
+	Step = 5,
+	Callback = function(value)
+		is1:Set(value)
+		is2:Set(value)
+	end
+})
+
+statusSection:CreateDivider()
+
+local ss1 = statusSection:CreateStatus({
+	Title = "Status",
+	Description = "with string mode",
+	Type = "string",
+	Default = "Default"
+})
+
+statusSection:CreateStringInput({
+	Title = "Set string status",
+	Description = "uses :Set( )",
+	Default = "Default",
+	Callback = function(str)
+		ss1:Set(str)
+	end
+})
+
+-- Notifies
+
+local notifiesSection = tab:CreateSection({
+	Title = "Notifies",
+	Row = 1
+})
+
+notifiesSection:CreateButton({
+	Title = "Notify",
+	Description = "A normal notification",
+	ButtonText = "Click",
+	Cooldown = 0.1,
+	Callback = function()
+		window:Notify({
+			Title = "Notification",
+			Description = "A description for Notification"
+		})
+	end
+})
+
+notifiesSection:CreateButton({
+	Title = "Success Notify",
+	Description = "A notify with success mode",
+	ButtonText = "Click",
+	Cooldown = 0.1,
+	Callback = function()
+		window:Notify({
+			Title = "Success",
+			Description = "A description for Notification",
+			Success = true
+		})
+	end
+})
+
+notifiesSection:CreateButton({
+	Title = "Warning Notify",
+	Description = "A notify with warning mode",
+	ButtonText = "Click",
+	Cooldown = 0.1,
+	Callback = function()
+		window:Notify({
+			Title = "Warning",
+			Description = "A description for Notification",
+			Warning = true
+		})
+	end
+})
+
+notifiesSection:CreateButton({
+	Title = "Error Notify",
+	Description = "A notify with error mode",
+	ButtonText = "Click",
+	Cooldown = 0.1,
+	Callback = function()
+		window:Notify({
+			Title = "Error",
+			Description = "A description for Notification",
+			Error = true
+		})
+	end
+})
+
+-- init
+Volt2:init()
+```
