@@ -52,6 +52,11 @@ Window:Notify({
 })
 ```
 
+Get menu opened state
+```lua
+Window:IsOpened() -- will return true or false
+```
+
 Menu ---------
 
 Category:
