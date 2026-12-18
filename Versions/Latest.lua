@@ -151,6 +151,7 @@ function Volt2:CreateWindow(config)
 		warn("Volt II: There is an already existing window, please destroy previous one or rejoin to create a new one.")
 		error("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
 	end
+	local connections = {}
 	local keybind = config.Keybind or Enum.KeyCode.RightControl
 	local stat = nil
 	local xsize = 850
@@ -573,8 +574,8 @@ function Volt2:CreateWindow(config)
 		if chs[1] then chs[1]:Close() end; if chs[2] then chs[2]:Close() end; if chs[3] then chs[3]:Close() end; if chs[4] then chs[4]:Close() end; if chs[5] then chs[5]:Close() end;
 		tween(menu, "size", UDim2.new(0, xsize, 0, ysize), 0.8)
 		menu.Visible = true
-		opened = true
 		task.wait(.8)
+		opened = true
 		ocr = false
 	end
 	local function close(fast)
@@ -582,8 +583,8 @@ function Volt2:CreateWindow(config)
 		ocr = true
 		local t1 = 0.6; local t2 = 0.45; if fast then t1 = 0.3; t2 = 0.25 end
 		tween(menu, "size", UDim2.new(0, xsize, 0, 0), t1)
-		opened = false
 		task.wait(t2)
+		opened = false
 		menu.Visible = false
 		ocr = false
 	end
@@ -624,6 +625,9 @@ function Volt2:CreateWindow(config)
 		if chs[1] then chs[1]:Close() end; if chs[2] then chs[2]:Close() end; if chs[3] then chs[3]:Close() end; if chs[4] then chs[4]:Close() end; if chs[5] then chs[5]:Close() end;
 		task.spawn(function() close() end)
 		task.wait(.55)
+		for _, v in connections do
+			v:Disconnect()
+		end
 		task.spawn(config.CloseCallback)
 		sg:Destroy()
 		nsg:Destroy()
@@ -656,6 +660,9 @@ function Volt2:CreateWindow(config)
 		categoriesFrame = lfgl,
 		categories = {}
 	}
+	function windowObj:IsEnabled()
+		return opened
+	end
 	function windowObj:CreateStat(settings)
 		if stat then return end
 		local default = tostring(settings.Default)
@@ -1045,7 +1052,7 @@ function Volt2:CreateWindow(config)
 								tween(s, "scol", colors.white, 0.15)
 							end)
 						end
-						uis.InputBegan:Connect(function(input)
+						local con = uis.InputBegan:Connect(function(input)
 							if listening then
 								setKeybind(input.KeyCode.Name)
 								listening = false
@@ -1057,6 +1064,7 @@ function Volt2:CreateWindow(config)
 								buttonObj:Activate()
 							end
 						end)
+						table.insert(connections, con)
 					end
 					tb.MouseButton1Click:Connect(function() buttonObj:Activate() end)
 					table.insert(self.elements, buttonObj)
@@ -1378,7 +1386,7 @@ function Volt2:CreateWindow(config)
 								tween(s, "scol", colors.white, 0.3)
 							end)
 						end
-						uis.InputBegan:Connect(function(input)
+						local con1 = uis.InputBegan:Connect(function(input)
 							if listening then
 								setKeybind(input.KeyCode.Name)
 								listening = false
@@ -1401,12 +1409,14 @@ function Volt2:CreateWindow(config)
 								end
 							end
 						end)
-						uis.InputEnded:Connect(function(input)
+						table.insert(connections, con1)
+						local con2 = uis.InputEnded:Connect(function(input)
 							if listening or input.KeyCode ~= keybind or not hold or not en then return end
 							toggleObj:Set(false, true)
 							keybindObj:Close()
 							task.spawn(function() settings.Callback(false) end)
 						end)
+						table.insert(connections, con2)
 					end
 					tb.MouseButton1Click:Connect(toggle)
 					table.insert(self.elements, toggleObj)
