@@ -574,8 +574,8 @@ function Volt2:CreateWindow(config)
 		if chs[1] then chs[1]:Close() end; if chs[2] then chs[2]:Close() end; if chs[3] then chs[3]:Close() end; if chs[4] then chs[4]:Close() end; if chs[5] then chs[5]:Close() end;
 		tween(menu, "size", UDim2.new(0, xsize, 0, ysize), 0.8)
 		menu.Visible = true
-		task.wait(.8)
 		opened = true
+		task.wait(.8)	
 		ocr = false
 	end
 	local function close(fast)
