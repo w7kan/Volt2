@@ -2011,7 +2011,7 @@ function Volt2:CreateWindow(config)
 							local str = nil
 							local function updatestring()
 								if sel then str = sel else str = "None" end
-								if string.len(str) >= 10 then str = string.sub(str, 0, 8) .. ".." end
+								if string.len(str) >= 9 then str = string.sub(str, 0, 8) .. ".." end
 								sl.Text = str
 							end
 							function itemObj:selectItem(ref)
@@ -2260,7 +2260,7 @@ function Volt2:CreateWindow(config)
 									if v.strIndex < sv then sv = v.strIndex; if bv ~= "" then bv = v.name .. ", " .. bv else bv = v.name .. bv end elseif bv ~= "" then bv = bv .. ", " .. v.name end
 								end
 								if sv ~= math.huge then str = bv else str = "None" end
-								if string.len(str) >= 12 then str = string.sub(str, 0, 11) .. ".." end
+								if string.len(str) >= 11 then str = string.sub(str, 0, 10) .. ".." end
 								sl.Text = str
 							end
 							function itemObj:selectItem(ref)
